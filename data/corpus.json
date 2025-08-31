@@ -1,0 +1,118 @@
+
+{
+  "documents": [
+    {
+      "doc_id": "doc_01",
+      "title": "The Art of Programming",
+      "text": "Programming is the process of creating a set of instructions that tell a computer how to perform a task. It is one of the most important skills in the modern world. There are many different programming languages, each with its own strengths and weaknesses.",
+      "tags": ["computer science", "programming", "fundamentals"],
+      "date": "2023-01-15",
+      "lang": "en",
+      "author": "Alex Doe"
+    },
+    {
+      "doc_id": "doc_02",
+      "title": "Introduction to Machine Learning",
+      "text": "Machine learning is a subset of artificial intelligence (AI) that provides systems the ability to automatically learn and improve from experience without being explicitly programmed. Key algorithms include linear regression, decision trees, and neural networks.",
+      "tags": ["AI", "machine learning", "data science"],
+      "date": "2023-05-20",
+      "lang": "en",
+      "author": "Jane Smith"
+    },
+    {
+      "doc_id": "doc_03",
+      "title": "파이썬 데이터 분석 기초",
+      "text": "파이썬은 데이터 분석에 널리 사용되는 언어입니다. Pandas, NumPy, Matplotlib 라이브러리를 활용하면 효율적인 데이터 처리와 시각화가 가능합니다. 데이터 정제, 탐색, 모델링의 과정을 거칩니다.",
+      "tags": ["python", "data analysis", "library"],
+      "date": "2024-02-10",
+      "lang": "ko",
+      "author": "김철수"
+    },
+    {
+      "doc_id": "doc_04",
+      "title": "Understanding Vector Databases",
+      "text": "Vector databases are designed to store and query high-dimensional vectors, which are mathematical representations of features. They are crucial for similarity search in applications like recommendation systems and large language models (LLMs).",
+      "tags": ["database", "vector search", "AI"],
+      "date": "2024-06-01",
+      "lang": "en",
+      "author": "Sam Ray"
+    },
+    {
+      "doc_id": "doc_05",
+      "title": "Recurrent Neural Networks (RNNs)",
+      "text": "Recurrent Neural Networks are a class of neural networks that are powerful for modeling sequence data such as text and time series. Unlike feedforward neural networks, RNNs have feedback loops.",
+      "tags": ["AI", "deep learning", "NLP"],
+      "date": "2022-11-30",
+      "lang": "en",
+      "author": "Jane Smith"
+    },
+    {
+      "doc_id": "doc_06",
+      "title": "RAG의 원리",
+      "text": "Retrieval-Augmented Generation (RAG)은 LLM이 외부 지식 베이스를 참조하여 더 정확하고 풍부한 답변을 생성하게 하는 기술입니다. 검색(retrieval)과 생성(generation)을 결합한 하이브리드 모델입니다.",
+      "tags": ["AI", "LLM", "RAG"],
+      "date": "2024-08-15",
+      "lang": "ko",
+      "author": "이영희"
+    },
+    {
+      "doc_id": "doc_07",
+      "title": "The Transformer Architecture",
+      "text": "The Transformer architecture, introduced in 'Attention Is All You Need', has become the foundation of most modern NLP models, including BERT and GPT. It relies on a self-attention mechanism to process input data.",
+      "tags": ["deep learning", "NLP", "attention"],
+      "date": "2017-06-12",
+      "lang": "en",
+      "author": "Ashish Vaswani et al."
+    },
+    {
+      "doc_id": "doc_08",
+      "title": "데이터 시각화의 중요성",
+      "text": "데이터 시각화는 복잡한 데이터를 이해하기 쉬운 시각적 형태로 변환하는 과정입니다. Matplotlib, Seaborn, Plotly와 같은 도구를 사용하면 인사이트를 효과적으로 전달할 수 있습니다.",
+      "tags": ["data analysis", "visualization", "python"],
+      "date": "2023-09-05",
+      "lang": "ko",
+      "author": "박민준"
+    },
+    {
+      "doc_id": "doc_09",
+      "title": "Parent Document Retriever Example",
+      "text": "This document serves as the parent for several smaller chunks. Chunk 1: Details about setup. Chunk 2: Details about execution. Chunk 3: Details about troubleshooting.",
+      "tags": ["retrieval", "indexing", "RAG"],
+      "date": "2024-01-20",
+      "lang": "en",
+      "author": "Chunk Master"
+    },
+    {
+      "doc_id": "doc_09_chunk_1",
+      "title": "Parent Document Retriever Example - Chunk 1",
+      "text": "To set up the Parent Document Retriever, you first need to split your documents into a parent document and smaller child chunks.",
+      "tags": ["retrieval", "indexing", "RAG"],
+      "date": "2024-01-20",
+      "lang": "en",
+      "author": "Chunk Master"
+    },
+    {
+      "doc_id": "doc_09_chunk_2",
+      "title": "Parent Document Retriever Example - Chunk 2",
+      "text": "During retrieval, you fetch the small chunks but return the parent document to the LLM for better context.",
+      "tags": ["retrieval", "indexing", "RAG"],
+      "date": "2024-01-20",
+      "lang": "en",
+      "author": "Chunk Master"
+    },
+    {
+      "doc_id": "doc_10",
+      "title": "BM25 Explained",
+      "text": "BM25 is a ranking function based on the probabilistic retrieval framework. It ranks documents based on the query terms appearing in each document, considering term frequency and inverse document frequency.",
+      "tags": ["search", "retrieval", "sparse"],
+      "date": "2021-05-10",
+      "lang": "en",
+      "author": "Stephen Robertson"
+    }
+  ],
+  "ground_truth": {
+    "what is rag?": ["doc_06", "doc_04", "doc_09"],
+    "파이썬으로 데이터 분석하는 법": ["doc_03", "doc_08"],
+    "machine learning algorithms": ["doc_02", "doc_05", "doc_07"]
+  }
+}
