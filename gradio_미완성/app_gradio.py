@@ -11,13 +11,27 @@ import matplotlib.pyplot as plt
 SEED = 42
 rng = np.random.default_rng(SEED)
 
+# 전역 변수로 선언
+corpus_df = None
+ground_truth = None
+parent_map = None
+
 def load_data(filepath="data/corpus.json"):
+    global corpus_df, ground_truth, parent_map
+    
     # 파일에서 데이터 로드
     with open(filepath, 'r', encoding='utf-8') as f:
         data = json.load(f)
     
     df = pd.DataFrame(data['documents'])
-    df['date'] = pd.to_datetime(df['date'])
+    
+    # 날짜 처리 개선
+    try:
+        df['date'] = pd.to_datetime(df['date'])
+    except Exception as e:
+        print(f"날짜 변환 오류: {e}")
+        # 기본 날짜로 설정
+        df['date'] = pd.to_datetime('2023-01-01')
     
     # 시뮬레이션을 위한 의사 임베딩 생성
     # 텍스트 특징에 기반한 결정론적 "임베딩"을 생성합니다.
@@ -32,6 +46,9 @@ def load_data(filepath="data/corpus.json"):
                 parent_map[parent_id] = []
             parent_map[parent_id].append(doc['doc_id'])
             
+    corpus_df = df
+    ground_truth = data['ground_truth']
+    
     return df, data['ground_truth'], parent_map
 
 def create_pseudo_embedding(text, dim=64):
@@ -133,7 +150,7 @@ def simulate_multiquery(query):
     return list(set(expansions))[:3] # 간단하게 3개로 제한
 
 # 1.5. 부모 문서 로직 (수정됨)
-def to_parent_documents(results_df, parent_map):
+def to_parent_documents(results_df, parent_map, corpus_df):
     parent_ids = set()
     for doc_id in results_df['doc_id']:
         if '_chunk_' in doc_id:
@@ -195,6 +212,7 @@ def compress_context(results_df):
 
 # --- 2. 메인 파이프라인 함수 ---
 def run_pipeline(query, top_k, fetch_k, ensemble_alpha, time_decay_lambda, use_multiquery, use_parent_doc, use_time_weight, use_reorder, use_compression, filter_lang, filter_year):
+    global corpus_df, ground_truth, parent_map
     
     # 코퍼스 필터링
     filtered_corpus = corpus_df.copy()
@@ -228,7 +246,7 @@ def run_pipeline(query, top_k, fetch_k, ensemble_alpha, time_decay_lambda, use_m
         results = apply_time_weight(results, time_decay_lambda)
         
     if use_parent_doc:
-        results = to_parent_documents(results, parent_map)
+        results = to_parent_documents(results, parent_map, corpus_df)
 
     final_results = results.head(top_k)
 
